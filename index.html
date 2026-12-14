@@ -645,26 +645,19 @@
   .brand-btn.insta:hover{filter:brightness(1.07);}
 
   /* ── 전문 트레이너 프로필 카드 & 원본 포스터 라이트박스 팝업 ── */
-  .tr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .tr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
   .tr-card{
     background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
-  .tr-body{padding:16px 16px 15px;display:flex;flex-direction:column;flex:1 1 auto;}
-  .tr-role{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
+  .tr-body{position:relative;padding:16px 16px 15px;display:flex;flex-direction:column;flex:1 1 auto;}
+  .tr-goal{position:absolute;top:14px;right:14px;font-size:10px;font-weight:800;letter-spacing:.01em;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:999px;padding:3px 9px;line-height:1.3;white-space:nowrap;}
   .tr-name{margin:3px 0 0;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);}
   /* 트레이너 이름 → 개인 명함(card.html) 링크 */
   .tr-name a.tr-name-link{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px solid transparent;}
   .tr-name a.tr-name-link:hover,.tr-name a.tr-name-link:focus-visible{color:var(--gold);border-bottom-color:#FCD34D;}
   .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
   .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
-  .tr-card-link{margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#B45309;text-decoration:none;}
-  .tr-card-link:hover,.tr-card-link:focus-visible{color:var(--gold);text-decoration:underline;}
-  .tr-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
-  .tr-tag{
-    font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;
-    border:1px solid #FDE68A;padding:3px 8px;border-radius:6px;line-height:1.3;
-  }
 
   .poster-modal{
     position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;
@@ -765,31 +758,10 @@
   }
 </style>
 <style>
-  /* ── 목적별 트레이너 매칭 인덱스 (2026-12-12 추가) ── */
-  .tr-purpose{margin:0 0 16px;padding:14px 14px 12px;border-radius:14px;background:linear-gradient(180deg,#0F172A 0%,#1E293B 100%);box-shadow:var(--shadow);}
-  .tr-purpose .tp-h{margin:0;}
-  .tr-purpose .tp-eyebrow{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
-  .tr-purpose h3{margin:4px 0 0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45;}
-  .tr-purpose .tp-sub{margin:5px 0 0;font-size:11.5px;color:#CBD5E1;line-height:1.55;}
-  .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;margin-top:11px;}
-  .tp-card{display:flex;flex-direction:column;padding:10px 10px 9px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.3);}
-  .tp-keys{font-size:10px;font-weight:800;color:#FCD34D;line-height:1.45;}
-  .tp-title{margin:4px 0 0;font-size:12.5px;font-weight:800;color:#fff;}
-  .tp-name{margin:4px 0 0;font-size:11.5px;font-weight:800;color:#FDE68A;}
-  .tp-qual{margin:4px 0 0;font-size:10.5px;color:#CBD5E1;line-height:1.5;}
-  .tp-ev{margin:5px 0 0;font-size:10.5px;color:#94A3B8;line-height:1.5;}
-  .tp-more{margin-top:auto;padding-top:7px;border-top:1px solid rgba(148,163,184,.25);font-size:11px;font-weight:800;color:#FCD34D;text-decoration:none;}
-  .tp-more:hover{text-decoration:underline;}
-  p.tp-more{margin-bottom:0;}
-  .tp-more a{color:inherit;text-decoration:none;}
-  .tp-more a:hover{text-decoration:underline;}
   .tr-card[id]{scroll-margin-top:130px;}
   @media (max-width:1024px){ .tr-card[id]{scroll-margin-top:150px;} }
-  .tr-purpose .tp-note{margin:10px 0 0;font-size:10.5px;color:#94A3B8;line-height:1.6;}
-  .tr-purpose .tp-note a{color:#FCD34D;font-weight:700;text-decoration:none;}
   .tr-goals{margin:8px 0 0;font-size:11px;font-weight:800;color:#B45309;line-height:1.5;}
   .tr-goals b{color:#92400E;font-weight:900;margin-right:3px;}
-  @media (max-width:1000px){ .tp-grid{grid-template-columns:repeat(2,1fr);} }
 </style>
 <style id="copy-protect-style">
   /* [copy-protect] 2026-12-12 추가: 본문 선택·이미지 드래그·복사 방지 (링크·버튼·입력창은 정상 동작) */
@@ -802,24 +774,34 @@
 
   <style id="sg-reviews-style">
     .sg-rev-head { margin-bottom: 18px; }
-    /* 후기 필터: 목적·기간·트레이너 선택 박스(select) 3개를 라벨과 함께 한 줄에 배치 (320px에서도 가로 넘침 없음) */
-    .sg-rev-filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-bottom: 10px; }
-    .sg-fld { display: flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; }
-    .sg-fld .sg-lb { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .02em; color: #94A3B8; white-space: nowrap; }
-    .sg-sel {
-      flex: 1 1 auto; min-width: 0; width: 100%;
-      padding: 7px 18px 7px 8px; border: 1px solid #CBD5E1; border-radius: 9px; background-color: #fff;
-      font-family: inherit; font-size: 11.5px; font-weight: 700; color: #334155; line-height: 1.25;
-      text-overflow: ellipsis; cursor: pointer;
-      -webkit-appearance: none; -moz-appearance: none; appearance: none;
-      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2364748B' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 6px center; background-size: 9px 5px;
+    /* 후기 필터: PC는 알약(pill) 버튼, 모바일은 선택 박스(select) — 두 UI가 같은 상태를 공유합니다 */
+    .sg-rev-filters { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .sg-fgrp { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sg-fgrp .sg-lb { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; color: #94A3B8; white-space: nowrap; }
+    .sg-pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .sg-pill { padding: 5px 11px; border-radius: 999px; border: 1px solid #CBD5E1; background: #fff; font-family: inherit; font-size: 11.5px; font-weight: 700; color: #475569; line-height: 1.35; white-space: nowrap; cursor: pointer; }
+    .sg-pill:hover { border-color: #94A3B8; color: #0F172A; }
+    .sg-pill.is-on { background: #0F172A; border-color: #0F172A; color: #fff; }
+    .sg-pill:focus-visible { outline: 2px solid #0F172A; outline-offset: 1px; }
+    .sg-sel { display: none; }
+    @media (max-width: 1024px) {
+      .sg-rev-filters { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; }
+      .sg-fgrp { flex: 1 1 0; gap: 4px; }
+      .sg-pills { display: none; }
+      .sg-sel {
+        display: block; flex: 1 1 auto; min-width: 0; width: 100%;
+        padding: 7px 18px 7px 8px; border: 1px solid #CBD5E1; border-radius: 9px; background-color: #fff;
+        font-family: inherit; font-size: 11.5px; font-weight: 700; color: #334155; line-height: 1.25;
+        text-overflow: ellipsis; cursor: pointer;
+        -webkit-appearance: none; -moz-appearance: none; appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2364748B' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 6px center; background-size: 9px 5px;
+      }
     }
-    .sg-sel:focus-visible { outline: 2px solid #0F172A; outline-offset: 1px; }
     @media (max-width: 359px) {
       .sg-rev-filters { gap: 4px; }
-      .sg-fld { gap: 3px; }
-      .sg-fld .sg-lb { font-size: 9px; letter-spacing: 0; }
+      .sg-fgrp { gap: 3px; }
+      .sg-fgrp .sg-lb { font-size: 9px; letter-spacing: 0; }
       .sg-sel { padding: 6px 14px 6px 6px; font-size: 11px; background-position: right 4px center; background-size: 8px 5px; }
     }
     .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
@@ -1094,103 +1076,37 @@
         <p class="sec-sub">직급 구분 없이 1:1 전담 코칭을 진행합니다. 트레이너 이름을 누르면 상세 프로필 사진과 예약이 담긴 개인 명함이 열립니다.</p>
       </div>
 
-      <div class="tr-purpose">
-        <div class="tp-h">
-          <span class="tp-eyebrow">Find by Goal · 목적별 트레이너 매칭</span>
-          <h3>재활 · 체형교정 · 다이어트 · 근력/바디프로필 · 필라테스 — 목적 키워드로 담당 트레이너 찾기</h3>
-          <p class="tp-sub">검색 키워드와 담당 트레이너 이름 · 확인된 자격 · 실제 리뷰·블로그 후기를 한 세트로 묶었습니다. 카드의 &lsquo;지정 상담 예약&rsquo;으로 해당 트레이너에게 바로 신청하실 수 있습니다.</p>
-        </div>
-        <div class="tp-grid">
-          <article class="tp-card">
-            <span class="tp-keys">#재활 #디스크 #무릎통증 #관절</span>
-            <h4 class="tp-title">재활 · 통증 케어</h4>
-            <p class="tp-name">루마 트레이너 (이상훈)</p>
-            <p class="tp-qual">생활체육지도자 2급(보디빌딩) · NSCA CPT · NSCA 스포츠영양코치 · 스포츠 심리상담사 · CPR</p>
-            <p class="tp-ev">블로그 후기: &lsquo;L4–5 디스크 수술 후 주 2회 … 데드리프트 130kg&rsquo;, &lsquo;80세 협착증·무릎 수술 이후&rsquo;, &lsquo;무릎 연골이 닳으신 회원님 통증케어&rsquo;</p>
-            <a class="tp-more" href="#trainer-ruma">루마 카드 보기 →</a>
-          </article>
-          <article class="tp-card">
-            <span class="tp-keys">#체형교정 #자세 #라운드숄더</span>
-            <h4 class="tp-title">체형 교정 · 자세</h4>
-            <p class="tp-name">로건 트레이너 (Logan) · 제나 트레이너 (정지혜)</p>
-            <p class="tp-qual">로건: 생활스포츠지도사 2급 · 퍼스널 트레이닝 1급 · 체형관리사 1급 / 제나: 국제 필라테스 지도자협회 자격증 · 박시현의 근육학 아카데미 수료</p>
-            <p class="tp-ev">제나 블로그 후기: &lsquo;예비신부의 승모라인 변화 프로젝트, 3개월 관리 기록&rsquo; · 로건은 자격 근거만 확인되며 개별 후기 글은 아직 없습니다</p>
-            <p class="tp-more"><a href="#trainer-logan">로건 카드</a> · <a href="#trainer-jena">제나 카드</a> →</p>
-          </article>
-          <article class="tp-card">
-            <span class="tp-keys">#다이어트 #체지방감량 #인바디</span>
-            <h4 class="tp-title">다이어트 · 체지방 감량</h4>
-            <p class="tp-name">제나 트레이너 (정지혜) · 루마 트레이너 (이상훈)</p>
-            <p class="tp-qual">제나: 근육학 기반 다이어트 · 생활체육지도자 2급 / 루마: NSCA 스포츠영양코치 · NSCA CPT</p>
-            <p class="tp-ev">지점 블로그 후기: 제나 &lsquo;체중 -10.8kg·체지방 -8.8kg&rsquo;, &lsquo;3개월 -8.2kg&rsquo; / 루마 &lsquo;60대 체지방 -8.3kg&rsquo;, &lsquo;캠프100 1등 -11.2kg&rsquo;</p>
-            <p class="tp-more"><a href="#trainer-jena">제나 카드</a> · <a href="#trainer-ruma">루마 카드</a> →</p>
-          </article>
-          <article class="tp-card">
-            <span class="tp-keys">#근력 #보디빌딩 #바디프로필</span>
-            <h4 class="tp-title">근력 · 바디프로필</h4>
-            <p class="tp-name">깡 트레이너 (강신일) · 루마 트레이너 (이상훈)</p>
-            <p class="tp-qual">깡: 생활체육지도자 2급(보디빌딩) · 운동처방사 1급 · 스포츠 재활치료사 2급 / 루마: NSCA CPT · 스포츠영양코치</p>
-            <p class="tp-ev">루마 블로그 후기: &lsquo;60대 근육량 +1.9kg&rsquo;, &lsquo;캠프100 1등 골격근 +2.1kg&rsquo; · 깡은 보디빌딩 자격 근거(개별 후기 글 없음) · 바디프로필 진행 여부는 상담에서 확정</p>
-            <p class="tp-more"><a href="#trainer-kkang">깡 카드</a> · <a href="#trainer-ruma">루마 카드</a> →</p>
-          </article>
-          <article class="tp-card">
-            <span class="tp-keys">#필라테스 #여성회원 #체형</span>
-            <h4 class="tp-title">필라테스 · 여성 회원 케어</h4>
-            <p class="tp-name">제나 트레이너 (정지혜)</p>
-            <p class="tp-qual">국제 필라테스 지도자협회 자격증 · 전 라인필라테스 강사 · 생활체육지도자 2급 · 박시현의 근육학 아카데미 수료</p>
-            <p class="tp-ev">블로그 후기: 20~30대 여성 회원 사례 다수(&lsquo;웨딩촬영 전 상체라인 -5KG&rsquo;, &lsquo;예비신부 승모라인 3개월&rsquo;, &lsquo;20대 사무직 여성 근육 +1.3kg&rsquo;)</p>
-            <a class="tp-more" href="#trainer-jena">제나 카드 보기 →</a>
-          </article>
-        </div>
-        <p class="tp-note">자격·수치·후기는 지점 공식 블로그(<a href="https://blog.naver.com/squaregym_j" target="_blank" rel="noopener noreferrer">blog.naver.com/squaregym_j</a>)와 네이버 리뷰에서 확인하실 수 있습니다. (2026년 12월 12일 확인)</p>
-      </div>
-
+      
       <div class="tr-grid">
         <article class="tr-card" id="trainer-jena">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js7j2m94" aria-label="제나 트레이너 (정지혜) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_jena')">제나 트레이너 (정지혜)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">필라테스·체형 교정</span><span class="tr-tag">근육학 기반 다이어트</span><span class="tr-tag">스포츠 심리 케어</span></div>
+            <span class="tr-goal">다이어트 · 식단</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js7j2m94" aria-label="제나 트레이너 (정지혜) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_jena')">제나 트레이너 (정지혜)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">근육학으로 설계하는 다이어트 · 필라테스 결합 체형 교정</p>
-            <a class="tr-card-link" href="../card.html?slug=js7j2m94" onclick="if(window.sgTC)sgTC('js_jena')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
         <article class="tr-card" id="trainer-kkang">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js3k6p18" aria-label="깡 트레이너 (강신일) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_kkang')">깡 트레이너 (강신일)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">보디빌딩 근력</span><span class="tr-tag">운동처방·재활</span><span class="tr-tag">바디 메이크업</span></div>
+            <span class="tr-goal">근력 · 바디프로필</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js3k6p18" aria-label="깡 트레이너 (강신일) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_kkang')">깡 트레이너 (강신일)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">통증 없이 안전하게, 내 몸에 맞춘 정석 처방</p>
-            <a class="tr-card-link" href="../card.html?slug=js3k6p18" onclick="if(window.sgTC)sgTC('js_kkang')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
         <article class="tr-card" id="trainer-logan">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js8l4r39" aria-label="로건 트레이너 (Logan) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_logan')">로건 트레이너 (Logan)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">체형 분석·자세</span><span class="tr-tag">정석 웨이트</span><span class="tr-tag">일상 습관 완성</span></div>
+            <span class="tr-goal">체형교정</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js8l4r39" aria-label="로건 트레이너 (Logan) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_logan')">로건 트레이너 (Logan)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">자세가 바뀌면 몸이, 태도가 바뀌면 일상이 바뀝니다</p>
-            <a class="tr-card-link" href="../card.html?slug=js8l4r39" onclick="if(window.sgTC)sgTC('js_logan')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
         <article class="tr-card" id="trainer-ruma">
           <div class="tr-body">
-            <div class="tr-top">
-              <span class="tr-role">트레이너</span>
-              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js5r9t61" aria-label="루마 트레이너 (이상훈) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_ruma')">루마 트레이너 (이상훈)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
-            </div>
-            <div class="tr-tags"><span class="tr-tag">정석 근력 트레이닝</span><span class="tr-tag">NSCA 식단 관리</span><span class="tr-tag">아픈 부위 맞춤 운동</span></div>
+            <span class="tr-goal">재활 · 통증</span>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=js5r9t61" aria-label="루마 트레이너 (이상훈) 개인 명함 열기" onclick="if(window.sgTC)sgTC('js_ruma')">루마 트레이너 (이상훈)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">운동부터 식단, 멘탈까지 — 정석에서 나오는 확실한 변화</p>
-            <a class="tr-card-link" href="../card.html?slug=js5r9t61" onclick="if(window.sgTC)sgTC('js_ruma')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
       </div>
@@ -1208,22 +1124,28 @@
         <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 증산점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
       </div>
       <div class="sg-rev-filters">
-        <label class="sg-fld"><span class="sg-lb">목적</span>
+        <div class="sg-fgrp">
+          <span class="sg-lb">목적</span>
+          <div class="sg-pills" data-for="cat"></div>
           <select id="sg-cat-filter" class="sg-sel" aria-label="후기 목적 필터">
             <option value="전체">전체</option>
             <option value="다이어트">다이어트</option>
             <option value="바디 밸런스(체형 교정)">바디 밸런스(체형 교정)</option>
             <option value="통증·재활 케어">통증·재활 케어</option>
           </select>
-        </label>
-        <label class="sg-fld"><span class="sg-lb">기간</span>
+        </div>
+        <div class="sg-fgrp">
+          <span class="sg-lb">기간</span>
+          <div class="sg-pills" data-for="type"></div>
           <select id="sg-type-filter" class="sg-sel" aria-label="후기 기간 필터">
             <option value="전체">전체 기간</option>
             <option value="스타터 PT (1~2개월)">스타터 PT (1~2개월)</option>
             <option value="6개월 이상 장기 PT">6개월 이상 장기 PT</option>
           </select>
-        </label>
-        <label class="sg-fld"><span class="sg-lb">트레이너</span>
+        </div>
+        <div class="sg-fgrp">
+          <span class="sg-lb">트레이너</span>
+          <div class="sg-pills" data-for="trainer"></div>
           <select id="sg-trainer-filter" class="sg-sel" aria-label="후기 트레이너 필터">
             <option value="all">트레이너 전체</option>
             <option value="js_jena">제나 트레이너</option>
@@ -1231,7 +1153,7 @@
             <option value="js_logan">로건 트레이너</option>
             <option value="js_ruma">루마 트레이너</option>
           </select>
-        </label>
+        </div>
       </div>
       <div id="sg-review-grid" class="sg-rev-grid"></div>
     </section>
@@ -1791,6 +1713,40 @@
         if (selTr) fTr = selTr.value;
       }
 
+      // PC 알약 버튼 ↔ 모바일 선택 박스 상태 동기화 (옵션 목록은 select 한 곳에서만 관리)
+      var FILTER_IDS = { cat: "sg-cat-filter", type: "sg-type-filter", trainer: "sg-trainer-filter" };
+      function buildFilterPills() {
+        Object.keys(FILTER_IDS).forEach(function(k) {
+          var sel = document.getElementById(FILTER_IDS[k]);
+          var wrap = document.querySelector('.sg-pills[data-for="' + k + '"]');
+          if (!sel || !wrap) return;
+          wrap.innerHTML = Array.prototype.map.call(sel.options, function(o) {
+            return '<button type="button" class="sg-pill" data-filter="' + k + '" data-val="' + String(o.value).replace(/"/g, "&quot;") + '">' + o.textContent + '</button>';
+          }).join("");
+        });
+      }
+      function syncFilterPills() {
+        Object.keys(FILTER_IDS).forEach(function(k) {
+          var sel = document.getElementById(FILTER_IDS[k]);
+          if (!sel) return;
+          Array.prototype.forEach.call(document.querySelectorAll('.sg-pill[data-filter="' + k + '"]'), function(b) {
+            if (b.getAttribute("data-val") === sel.value) b.classList.add("is-on");
+            else b.classList.remove("is-on");
+          });
+        });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".sg-pills"), function(wrap) {
+        wrap.addEventListener("click", function(e) {
+          var b = e.target && e.target.closest ? e.target.closest(".sg-pill") : null;
+          if (!b) return;
+          var sel = document.getElementById(FILTER_IDS[b.getAttribute("data-filter")]);
+          if (!sel) return;
+          sel.value = b.getAttribute("data-val");
+          readFilters(); syncFilterPills(); renderReviews();
+        });
+      });
+      buildFilterPills(); syncFilterPills();
+
       function renderReviews() {
         var list = allReviews.filter(function(r){
           if (fCat !== "전체" && r.category !== fCat) return false;
@@ -1831,7 +1787,7 @@
 
       ["sg-cat-filter", "sg-type-filter", "sg-trainer-filter"].forEach(function(id){
         var el = document.getElementById(id);
-        if (el) el.addEventListener("change", function(){ readFilters(); renderReviews(); });
+        if (el) el.addEventListener("change", function(){ readFilters(); syncFilterPills(); renderReviews(); });
       });
 
       if (cfg.API_URL) {
