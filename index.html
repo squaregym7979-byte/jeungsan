@@ -831,6 +831,57 @@
   a,button,summary,label,[role="button"],input,textarea,select{-webkit-user-drag:none!important;pointer-events:auto;}
   input,textarea,select,[contenteditable="true"]{-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important;user-select:text!important;}
 </style>
+<script src="../config.js"></script>
+
+  <style id="sg-reviews-style">
+    .sg-rev-head { margin-bottom: 18px; }
+    .sg-rev-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; }
+    .sg-fbtn.is-on { background: #0F172A; color: #fff; border-color: #0F172A; }
+    .sg-rev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 768px) { .sg-rev-grid { grid-template-columns: 1fr; } }
+    .sg-rcard { border: 1px solid #e2e8f0; border-radius: 18px; background: #F8FAFC; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .sg-rcard-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 10px; font-size: 11px; }
+    .sg-badge-dark { background: #0F172A; color: #fff; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .sg-badge-amb { background: #FFF7ED; color: #D97706; border: 1px solid #FDE68A; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .sg-tr-link { background: none; border: none; padding: 0; font-weight: 800; color: #0F172A; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 12px; }
+    .sg-tr-link:hover { color: #D97706; }
+    .sg-mbtn { padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer; }
+    .sg-modal { position: fixed; inset: 0; background: rgba(2,6,23,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .sg-modal.is-open { display: flex; }
+    .sg-modal-box { background: #fff; border-radius: 18px; max-width: 640px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
+    .sg-mobile-bar { display: none; }
+    @media (max-width: 1024px) {
+      body { padding-bottom: 64px; }
+      .sg-mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #0F172A; border-top: 1px solid #1e293b; padding: 8px 12px; gap: 8px; }
+      .sg-mobile-bar a { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; text-decoration: none; }
+    }
+    .sg-cross-branches { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(148,163,184,.25); font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .sg-cross-branches a { color: #FBBF24; text-decoration: none; font-weight: 700; }
+    /* 투명 배경 + 앞쪽 브랜드 로고 통일 (다크/라이트 배경 자동 대응) */
+    .btn-naver, .btn-kakao, .btn-insta {
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255,255,255,0.35) !important;
+    }
+    .btn-naver:hover, .btn-kakao:hover, .btn-insta:hover {
+      background: rgba(255,255,255,0.08) !important;
+      border-color: rgba(255,255,255,0.7) !important;
+    }
+    .panel .btn-naver, .panel .btn-kakao, .panel .btn-insta {
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    .panel .btn-naver:hover, .panel .btn-kakao:hover, .panel .btn-insta:hover {
+      background: #F8FAFC !important;
+      border-color: #0F172A !important;
+    }
+    .btn-naver .b-ic { color: #03C75A !important; }
+    .btn-kakao .b-ic { color: #FEE500 !important; }
+    .btn-insta .b-ic { color: #E4405F !important; }
+  </style>
+
 </head>
 <body>
 
@@ -849,6 +900,7 @@
   <nav class="side-nav" aria-label="사이드 메뉴">
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page"><span class="ic" aria-hidden="true">◆</span>센터소개<span class="n">01</span></a>
     <a href="#trainers" data-tab="trainers"><span class="ic" aria-hidden="true">✦</span>트레이너<span class="n">02</span></a>
+    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
     <a href="#news" data-tab="news"><span class="ic" aria-hidden="true">★</span>가격표 · 새소식<span class="n">03</span></a>
     <a href="#faq" data-tab="faq"><span class="ic" aria-hidden="true">?</span>자주 묻는 질문<span class="n">04</span></a>
     <a href="#visit" data-tab="visit"><span class="ic" aria-hidden="true">◉</span>오시는 길<span class="n">05</span></a>
@@ -883,6 +935,7 @@
   <nav class="tabs" aria-label="메뉴">
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page">소개</a>
     <a href="#trainers" data-tab="trainers">트레이너</a>
+    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
     <a href="#news" data-tab="news">가격·혜택</a>
     <a href="#faq" data-tab="faq">FAQ</a>
     <a href="#visit" data-tab="visit">오시는길</a>
@@ -951,7 +1004,8 @@
           <div><b>트레이너 4인 프로필</b><span>제나 · 깡 · 로건 · 루마</span></div>
           <span class="ar" aria-hidden="true">→</span>
         </a>
-        <a href="#news" data-tab="news">
+        <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
+    <a href="#news" data-tab="news">
           <span class="qk">PRICE</span>
           <div><b>스타터 패키지 · 가격표</b><span>PT10회+3개월 32만 · 일일권 9,900원</span></div>
           <span class="ar" aria-hidden="true">→</span>
@@ -1029,7 +1083,7 @@
       <div class="phead">
         <span class="eyebrow">Personal Trainers · 1:1 Coaching</span>
         <h2 class="sec" id="trainers-title">전원 ‘트레이너 / Personal Trainer’ · 목적별 담당 트레이너</h2>
-        <p class="sec-sub">체형·인바디 분석 후 다이어트, 근력, 재활·통증, 바디프로필까지 목적에 맞는 담당 트레이너를 1:1로 연결해 드립니다. 카드 안에 트레이너별 <strong>최신 네이버 블로그 후기</strong>(글 제목·한 줄 요약·원문 링크)를 함께 실었고, 카드를 누르시면 각 트레이너의 원본 프로필 카드를 크게 보실 수 있으며, 선생님을 지정해 네이버로 상담을 예약하실 수 있습니다.</p>
+        <p class="sec-sub">직급 구분 없이 1:1 전담 코칭을 진행하며, 각 트레이너의 상세 프로필 사진과 누적 회원 후기는 아래 자체 후기 아카이브의 트레이너 이름 또는 상담 시 안내되는 전용 개인 명함 페이지에서 확인하실 수 있습니다.</p>
       </div>
 
       <div class="tr-purpose">
@@ -1085,13 +1139,10 @@
 
       <div class="tr-grid">
         <article class="tr-card" id="trainer-jena">
-          <button type="button" class="tr-photo-btn" data-poster="jena" aria-label="제나 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/jena-thumb.jpg" alt="스퀘어짐 증산점 제나(정지혜) 트레이너 흑백 프로필 사진" loading="lazy" decoding="async" width="600" height="750" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">제나 트레이너 (정지혜)</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">필라테스·체형 교정</span><span class="tr-tag">근육학 기반 다이어트</span><span class="tr-tag">스포츠 심리 케어</span></div>
@@ -1120,21 +1171,15 @@
                 </li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="jena">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://m.booking.naver.com/booking/13/bizes/572928/items/8255105?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>제나 지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card" id="trainer-kkang">
-          <button type="button" class="tr-photo-btn" data-poster="kkang" aria-label="깡 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/kkang-thumb.jpg" alt="스퀘어짐 증산점 깡(강신일) 트레이너 흑백 프로필 사진" loading="lazy" decoding="async" width="600" height="750" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">깡 트레이너 (강신일)</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">보디빌딩 근력</span><span class="tr-tag">운동처방·재활</span><span class="tr-tag">바디 메이크업</span></div>
@@ -1157,21 +1202,15 @@
                 </li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="kkang">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://m.booking.naver.com/booking/13/bizes/572928/items/8255092?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>깡 지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card" id="trainer-logan">
-          <button type="button" class="tr-photo-btn" data-poster="logan" aria-label="로건 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/logan-thumb.jpg" alt="스퀘어짐 증산점 로건(Logan) 트레이너 흑백 프로필 사진" loading="lazy" decoding="async" width="600" height="750" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">로건 트레이너 (Logan)</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">체형 분석·자세</span><span class="tr-tag">정석 웨이트</span><span class="tr-tag">일상 습관 완성</span></div>
@@ -1194,21 +1233,15 @@
                 </li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="logan">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://m.booking.naver.com/booking/13/bizes/572928/items/8263875?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>로건 지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card" id="trainer-ruma">
-          <button type="button" class="tr-photo-btn" data-poster="ruma" aria-label="루마 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/ruma-thumb.jpg" alt="스퀘어짐 증산점 루마(이상훈) 트레이너 흑백 프로필 사진" loading="lazy" decoding="async" width="600" height="750" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">루마 트레이너 (이상훈)</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">정석 근력 트레이닝</span><span class="tr-tag">NSCA 식단 관리</span><span class="tr-tag">아픈 부위 맞춤 운동</span></div>
@@ -1237,10 +1270,7 @@
                 </li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="ruma">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://m.booking.naver.com/booking/13/bizes/572928/items/8255119?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>루마 지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
       </div>
@@ -1252,6 +1282,19 @@
         <a class="btn btn-naver" href="https://m.booking.naver.com/booking/13/bizes/572928?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 PT 상담 예약</span></a>
       </div>
     </section>
+
+    <section class="panel" id="reviews" aria-labelledby="reviews-title">
+      <div class="phead sg-rev-head">
+        <span class="eyebrow">Verified Member Reviews</span>
+        <h2 class="sec" id="reviews-title">자체 회원 후기 아카이브</h2>
+        <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 증산점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
+      </div>
+      <div id="sg-cat-filters" class="sg-rev-filters"></div>
+      <div id="sg-type-filters" class="sg-rev-filters"></div>
+      <div id="sg-trainer-filters" class="sg-rev-filters"></div>
+      <div id="sg-review-grid" class="sg-rev-grid"></div>
+    </section>
+    
 
     <!-- 패널 3: 스타터 패키지 · 투명 가격표 · 새소식 -->
     <section class="panel" id="news" aria-labelledby="news-title">
@@ -1393,71 +1436,71 @@
           <summary><span class="q">Q01</span>스타터 패키지는 어떤 구성이고 가격은 얼마인가요?</summary>
           <div class="faq-a"><p>스퀘어짐 증산점의 대표 프로그램 ‘스타터 패키지’는 단축 수업이 아닌 1:1 정규 50분 PT 10회와 헬스 회원권 3개월을 묶은 상품으로, 네이버 플레이스 가격표 기준 320,000원입니다. 주 1회 인바디 측정과 주간 식단 기록, 매 수업 운동 일지 관리가 함께 진행되며, 2026년 12월에는 ‘PT 10회 + 3개월 회원권 32만 원’ 12월 한정 이벤트로 안내되고 있습니다. 같은 12월 프로모션에서 PT 8회+헬스 3개월은 29만 원이며, 3만 원을 추가하면 PT 2회가 더해져 PT 10회+3개월 32만 원이 됩니다. 정확한 적용 조건은 방문 상담이나 전화(02-302-0251)로 확인하시면 됩니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q02</span>PT를 꼭 등록해야 하나요? 무료로 체험할 수 있나요?</summary>
           <div class="faq-a"><p>등록을 강요하지 않습니다. 네이버 플레이스와 예약 화면에 ‘PT 1회 무료 체험권(1:1 맞춤 체형 분석 포함)’이 열려 있어, 선생님과 수업 강도를 먼저 경험해 보실 수 있습니다. 체험 후 등록하지 않으셔도 네이버 리뷰를 작성하시면 무료로 이용 가능하고, 등록을 원하시면 본 수업에서 체험 1회분이 차감됩니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q03</span>증산역에서 얼마나 가까운가요?</summary>
           <div class="faq-a"><p>6호선 증산역 4번 출구에서 139m, 도보 2분 거리입니다. 출구로 나와 직진 약 50m 지점 유니온빌딩 2층에 있습니다. 새절역에서는 도보 약 13분(0.8km), 응암역에서는 도보 약 26분(1.7km)이고, 차량으로는 새절역 약 7분·응암역 약 6분입니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q04</span>주차는 몇 시간 무료인가요?</summary>
           <div class="faq-a"><p>유니온빌딩 지하주차장을 2시간까지 무료로 이용하실 수 있습니다. 네이버 플레이스에 무료 주차로 등록되어 있으며, 운동과 샤워를 마치고 나오기에 부담 없는 시간입니다. 방문이 길어질 경우 추가 요금은 건물 주차 정책에 따릅니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q05</span>영업시간과 휴무일은 어떻게 되나요?</summary>
           <div class="faq-a"><p>평일은 06:00~24:00, 주말과 공휴일은 10:00~20:00 운영합니다. 정기휴무는 매월 둘째 주 일요일이며(2026년 12월은 13일), 1월 1일 새해 첫날도 휴무입니다. 크리스마스 등 공휴일에는 정상 영업합니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q06</span>새절역이나 응암역, 북가좌동 쪽에서도 다니기 편한가요?</summary>
           <div class="faq-a"><p>새절역에서는 도보 약 13분(0.8km), 차량으로 약 7분(1.0km)이고, 응암역에서는 도보 약 26분(1.7km), 차량으로 약 6분(1.6km)입니다. 북가좌동·응암동에서 차로 오시면 증산로를 따라 5~7분 거리이며, 건물 지하주차장 2시간 무료라 차로 다니기 편합니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q07</span>GX 프로그램은 무엇이 있고 어떻게 이용하나요?</summary>
           <div class="faq-a"><p>요가, 필라테스, 에어로빅, 태보, 방송댄스를 운영합니다. 네이버 예약의 ‘GX 상담예약’은 횟수 제한 없는 이용권으로 안내되며 체험수업도 가능합니다. 시간대와 인원은 상담 시 안내받으실 수 있고, 예약 화면에서 GX 상담을 바로 신청하실 수 있습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q08</span>일일입장권 가격은 얼마인가요?</summary>
           <div class="faq-a"><p>일반 일일입장권은 15,000원이고, 방문 후 네이버 리뷰를 작성하시면 9,900원에 이용하실 수 있습니다. 하루 운동이나 운동복 없이 운동해 보고 싶은 분들이 부담 없이 이용하는 방식입니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q09</span>헬스 회원권 가격과 12월 혜택이 있나요?</summary>
           <div class="faq-a"><p>2026년 12월 연말 보상 이벤트로 6개월 등록 시 12월 한 달 무료, 12개월 등록 시 12월 무료에 추가 1개월을 증정합니다(2026.12.03~12.31). 네이버 플레이스 ‘알림받기’ 고객에게는 인바디 및 바디컨설팅 체험 쿠폰이 제공됩니다. 기간별 회원권 금액과 운동복·락커 옵션 요금은 프로모션에 따라 달라지므로 전화(02-302-0251)나 네이버 예약 상담에서 확정 안내받으실 수 있습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q10</span>시설 규모와 기구, 샤워실은 어떤가요?</summary>
           <div class="faq-a"><p>약 300평 규모로 지상 2층에서 불광천이 보이는 넓은 공간입니다. 파워랙·스미스머신 포함 5대와 Master Pro 머신 라인, 러닝머신 등 유산소 머신을 갖추고 있고, 거울 벽과 폼롤러가 있는 스트레칭 공간이 따로 있습니다. 남/녀 화장실이 구분되어 있으며, 3년째 다니신 회원의 리뷰에서도 샤워 시설이 넓다는 평가가 있었습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q11</span>퇴근 시간(18~21시)에 기구를 기다려야 하나요?</summary>
           <div class="faq-a"><p>약 300평 공간에 파워랙·스미스머신 포함 5대와 Master Pro 머신 라인, 러닝머신 등 유산소 머신을 갖추고 지상 2층 단일 층으로 동선이 짧습니다. 방문자 리뷰에서 ‘기구가 다양해요’ 164명·‘공간이 넓어요’ 84명이 선택했고, 넓고 트여 있다는 평가가 이어집니다. 퇴근 직후가 가장 붐비므로 여유롭게 이용하시려면 17시 이전이나 21시 이후를 권해 드립니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q12</span>가격표에 없는 추가 비용이 있나요? 프로모션 가격이 끝나면 어떻게 되나요?</summary>
           <div class="faq-a"><p>1:1 정규 50분 PT 10회와 헬스 3개월을 묶은 스타터 패키지가 320,000원, 12월 한정 연말 패키지는 PT 8회+헬스 3개월 290,000원(3만 원 추가 시 PT 10회+3개월 320,000원)이고, 일일입장권은 15,000원(네이버 리뷰 작성 시 9,900원)입니다. 3·6·12개월 회원권과 GX 이용권, 운동복·락커 옵션 금액은 시즌 프로모션에 따라 달라지므로 전화(02-302-0251)나 네이버 예약 상담에서 총액과 포함 항목을 먼저 확인하실 수 있습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q13</span>운동복·수건·락커는 제공되나요? 따로 비용이 있나요?</summary>
           <div class="faq-a"><p>운동복과 락커는 기본 제공이 아니라 상담 시 안내되는 옵션이며, 금액은 시즌 프로모션에 따라 달라집니다. 일일입장권(15,000원)으로 이용하실 때 필요한 준비물과 대여 가능 여부도 예약 상담에서 함께 안내받으실 수 있고, 정확한 금액은 방문 전 전화나 네이버 예약으로 확인하시는 것이 가장 빠릅니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q14</span>지상 2층이라 채광이나 환기는 어떤가요?</summary>
           <div class="faq-a"><p>유니온빌딩 2층에 있어 창으로 불광천이 보이고 자연 채광이 들어옵니다. 약 300평 단일 층에 웨이트존·유산소존·스트레칭 공간을 분리해 두어 답답함이 덜하고, 남/녀 화장실을 구분해 운영합니다. 방문자 리뷰에서 ‘시설이 깔끔해요’ 187명이 선택했습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q15</span>방문자 리뷰가 실제 이용 후기인지 믿을 수 있나요?</summary>
           <div class="faq-a"><p>방문자 리뷰 443건과 블로그 리뷰 533건이 쌓여 있고, ‘이런 점이 좋았어요’에는 422명이 참여했습니다. 이 홈페이지에는 작성자·방문일 대신 키워드 통계와 최근 후기에서 반복된 경향만 정리했고, 원문과 별점은 네이버 플레이스 방문자 리뷰 화면에서 직접 확인하실 수 있습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q16</span>운동을 처음 시작하는데 초보자도 눈치 보이지 않을까요?</summary>
           <div class="faq-a"><p>1:1 정규 50분 수업으로 기구 사용법과 자세부터 안내하고, PT 1회 무료 체험권(1:1 맞춤 체형 분석 포함)으로 먼저 경험한 뒤 등록을 정하실 수 있습니다. 최근 후기에서도 과한 권유 없이 편하게 운동할 수 있다는 평가가 반복되고, ‘상담이 자세해요’ 189명·‘자세를 꼼꼼히 봐주세요’ 267명이 선택했습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q17</span>목적별로 담당 트레이너를 지정할 수 있나요? (재활·체형교정·다이어트·근력)</summary>
           <div class="faq-a"><p>목적별 담당 트레이너를 지정해 상담받으실 수 있습니다. 트레이너 카드의 ‘지정 상담 예약’ 또는 네이버 예약의 ‘1:1 PT 맞춤 상담’에서 선택하시면 됩니다. 재활·통증(디스크·무릎)은 루마 트레이너(이상훈, 생활체육지도자 2급(보디빌딩)·NSCA CPT·NSCA 스포츠영양코치·스포츠 심리상담사·CPR)가 지점 블로그에 요추 4–5번 디스크 수술 후 주 2회 운동, 80세 척추 협착증·무릎 수술 후 보행 개선, 무릎 연골 마모 회원 통증 케어 후기를 남겼습니다. 체형 교정·자세는 로건 트레이너(Logan, 생활스포츠지도사 2급·퍼스널 트레이닝 1급·체형관리사 1급)와 제나 트레이너(정지혜, 국제 필라테스 지도자협회 자격증, 필라테스·체형 교정)가 담당하며, 제나는 예비신부 승모라인 3개월 관리 기록을 블로그에 게시했습니다. 다이어트·체지방 감량은 제나(체중 -10.8kg, 3개월 -8.2kg)와 루마(60대 체지방 -8.3kg, 캠프100 1등 -11.2kg) 후기가 있고, 근력은 깡 트레이너(강신일, 생활체육지도자 2급(보디빌딩)·운동처방사 1급·스포츠 재활치료사 2급)·루마·로건의 자격과 후기를 참고하시면 됩니다. 바디프로필 진행 여부와 일정은 상담에서 확정합니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q18</span>증산역에서 재활 전문 트레이너에게 상담받으려면 어떻게 신청하나요?</summary>
           <div class="faq-a"><p>네이버 예약 ‘1:1 PT 맞춤 상담 – 루마(이상훈)’로 재활·통증 케어 상담을 바로 신청하실 수 있습니다. 루마 트레이너는 생활체육지도자 2급(보디빌딩)·NSCA CPT·NSCA 스포츠영양코치·스포츠 심리상담사·CPR 라이선스를 갖추고 있고, 지점 블로그에 요추 4–5번 디스크 수술 후 주 2회 운동으로 통증을 줄이고 데드리프트 130kg까지 진행한 사례, 80세 척추 협착증·반월상연골 수술 후 보행 시간이 5~10분에서 30분 이상으로 늘어난 사례, 무릎 연골이 닳아 계단 오르내리기가 힘들던 회원의 통증이 줄어든 사례를 게시했습니다. 운동처방·재활 자격은 깡 트레이너(강신일, 운동처방사 1급·스포츠 재활치료사 2급)도 갖추고 있습니다. 수술 이력이나 질환이 있으시면 상담과 PT 1회 무료 체험 전에 먼저 알려 주시면 강도와 순서를 조정합니다.</p></div>
         </details>
@@ -1731,6 +1774,137 @@
     }, true);
   })();
 </script>
+
+
+  <div id="sg-media-modal" class="sg-modal" onclick="sgCloseModal()">
+    <div class="sg-modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+        <div>
+          <div id="sg-mm-sub" style="font-size:11px;font-weight:700;color:#D97706;"></div>
+          <div id="sg-mm-title" style="font-size:15px;font-weight:800;color:#0F172A;"></div>
+        </div>
+        <button type="button" onclick="sgCloseModal()" style="border:none;background:none;font-size:16px;font-weight:800;cursor:pointer;">✕</button>
+      </div>
+      <div id="sg-mm-body" style="font-size:12px;color:#334155;"></div>
+    </div>
+  </div>
+
+  <div class="sg-mobile-bar" aria-label="모바일 빠른 메뉴">
+    <a href="#reviews" style="background:#1e293b;color:#fff;">💬 회원후기</a>
+    <a href="#news" style="background:#1e293b;color:#fff;">💰 가격표</a>
+    <a href="https://m.booking.naver.com/booking/13/bizes/572928/items/6501273?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer" onclick="window.sgTrack && window.sgTrack('click_naver_booking',{branch_code:'jeungsan',source:'mobile_bar'})" style="background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M13.8 12.6L10.0 7H7v10h3.2v-5.6L14.0 17H17V7h-3.2v5.6z" fill="#fff"/></svg><span>네이버 예약</span></a>
+  </div>
+
+  <script>
+    (function() {
+      var BRANCH = "jeungsan";
+      var cfg = window.SQUAREGYM_ARCHIVE_CONFIG || {};
+      var allReviews = [];
+      var fCat = "전체", fType = "전체", fTr = "all";
+
+      window.sgCloseModal = function() {
+        document.getElementById("sg-media-modal").classList.remove("is-open");
+      };
+
+      window.sgOpenCard = function(tid) {
+        var tr = (cfg.FALLBACK_TRAINERS || []).find(function(x){ return x.trainer_id === tid; });
+        if (!tr) return;
+        if (window.sgTrack) window.sgTrack("click_trainer_card", { branch_code: BRANCH, trainer_id: tid });
+        location.href = "../card.html?slug=" + encodeURIComponent(tr.card_slug);
+      };
+
+      window.sgOpenMedia = function(rid, tab) {
+        var r = allReviews.find(function(x){ return x.id === rid; });
+        if (!r || !r.media) return;
+        var m = r.media, tabs = [];
+        if (r.consent_inbody && m.inbody) tabs.push({ k: "inbody", l: "📊 인바디" });
+        if (r.consent_diet && m.diet) tabs.push({ k: "diet", l: "🍽️ 식단" });
+        if (r.consent_photo && m.photo) tabs.push({ k: "photo", l: "📸 비포·애프터" });
+        if (r.consent_log && m.log) tabs.push({ k: "log", l: "📝 운동 일지" });
+        if (!tabs.length) return;
+        var cur = tabs.some(function(t){ return t.k === tab; }) ? tab : tabs[0].k;
+        var d = m[cur] || {};
+        if (window.sgTrack) window.sgTrack("view_review_media", { branch_code: BRANCH, media_type: cur });
+        document.getElementById("sg-mm-sub").textContent = (r.trainer_name || "") + " · " + (r.progress_label || r.category);
+        document.getElementById("sg-mm-title").textContent = r.member_label + " 인증 자료";
+        var h = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' + tabs.map(function(t){
+          return '<button type="button" onclick="sgOpenMedia(\'' + rid + '\',\'' + t.k + '\')" class="sg-fbtn ' + (t.k === cur ? 'is-on' : '') + '">' + t.l + '</button>';
+        }).join('') + '</div>';
+        if (d.image) h += '<img src="' + d.image + '" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;" />';
+        if (d.note) h += '<div style="padding:12px;background:#F8FAFC;border:1px solid #e2e8f0;border-radius:10px;">' + d.note + '</div>';
+        document.getElementById("sg-mm-body").innerHTML = h;
+        document.getElementById("sg-media-modal").classList.add("is-open");
+      };
+
+      function renderReviews() {
+        var cats = ["전체", "다이어트", "바디 밸런스(체형 교정)", "통증·재활 케어"];
+        document.getElementById("sg-cat-filters").innerHTML = cats.map(function(c){
+          return '<button type="button" onclick="sgSetCat(\'' + c + '\')" class="sg-fbtn ' + (fCat === c ? 'is-on' : '') + '">' + c + '</button>';
+        }).join("");
+
+        var types = ["전체", "스타터 PT (1~2개월)", "6개월 이상 장기 PT"];
+        document.getElementById("sg-type-filters").innerHTML = types.map(function(tp){
+          return '<button type="button" onclick="sgSetType(\'' + tp + '\')" class="sg-fbtn ' + (fType === tp ? 'is-on' : '') + '">' + (tp === "전체" ? "전체 기간" : tp) + '</button>';
+        }).join("");
+
+        var bTrainers = (cfg.FALLBACK_TRAINERS || []).filter(function(t){ return t.branch_code === BRANCH && t.is_active !== false; });
+        document.getElementById("sg-trainer-filters").innerHTML =
+          '<button type="button" onclick="sgSetTr(\'all\')" class="sg-fbtn ' + (fTr === 'all' ? 'is-on' : '') + '">트레이너 전체</button>' +
+          bTrainers.map(function(t){
+            return '<button type="button" onclick="sgSetTr(\'' + t.trainer_id + '\')" class="sg-fbtn ' + (fTr === t.trainer_id ? 'is-on' : '') + '">' + t.name_title + '</button>';
+          }).join("");
+
+        var list = allReviews.filter(function(r){
+          if (fCat !== "전체" && r.category !== fCat) return false;
+          if (fType !== "전체" && r.member_type !== fType) return false;
+          if (fTr !== "all" && r.trainer_id !== fTr) return false;
+          return true;
+        });
+
+        var grid = document.getElementById("sg-review-grid");
+        if (!list.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px 16px;border:1px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:13px;">실제 회원 동의 후기가 등록되면 이 영역에 순차 누적됩니다.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function(r){
+          var m = r.media || {}, btns = [];
+          if (r.consent_inbody && m.inbody) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'inbody\')" class="sg-mbtn">📊 인바디</button>');
+          if (r.consent_diet && m.diet) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'diet\')" class="sg-mbtn">🍽️ 식단</button>');
+          if (r.consent_photo && m.photo) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'photo\')" class="sg-mbtn">📸 비포·애프터</button>');
+          if (r.consent_log && m.log) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'log\')" class="sg-mbtn">📝 운동 일지</button>');
+          return '<article class="sg-rcard">' +
+            '<div>' +
+              '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + r.category + '</span> <span class="sg-badge-amb">' + (r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + r.created_date + '</span></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px;"><span>' + r.member_label + '</span><button type="button" class="sg-tr-link" onclick="sgOpenCard(\'' + r.trainer_id + '\')">담당: ' + r.trainer_name + ' ↗</button></div>' +
+              '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + r.headline + '</h3>' +
+              '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:12px;color:#475569;line-height:1.6;margin-bottom:10px;">' +
+                (r.q1 ? '<div><b>• 시작·유지 이유:</b> ' + r.q1 + '</div>' : '') +
+                (r.q2 ? '<div><b>• 만족 포인트:</b> ' + r.q2 + '</div>' : '') +
+                (r.q3 ? '<div><b>• 느낀 변화:</b> ' + r.q3 + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;color:#94a3b8;">' + (r.hashtags || '') + '</span><div style="display:flex;gap:4px;flex-wrap:wrap;">' + btns.join('') + '</div></div>' +
+              (r.discount_provided ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10px;color:#94a3b8;">※ 소정의 할인 혜택을 제공받아 작성된 실제 회원 후기입니다.</div>' : '') +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      window.sgSetCat = function(c) { fCat = c; renderReviews(); };
+      window.sgSetType = function(tp) { fType = tp; renderReviews(); };
+      window.sgSetTr = function(id) { fTr = id; renderReviews(); };
+
+      if (cfg.API_URL) {
+        fetch(cfg.API_URL + "?branch=" + encodeURIComponent(BRANCH))
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j.ok && Array.isArray(j.reviews)) allReviews = j.reviews; renderReviews(); })
+          .catch(function(){ renderReviews(); });
+      } else {
+        renderReviews();
+      }
+    })();
+  </script>
 
 </body>
 </html>
