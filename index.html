@@ -414,7 +414,6 @@
   .hero h1 .thin{display:block;margin-top:9px;font-size:.5em;font-weight:700;color:#CBD5E1;letter-spacing:-.02em;line-height:1.5;}
   .hero .lead{margin:14px 0 0;max-width:600px;font-size:clamp(13.5px,1.3vw,15.5px);line-height:1.72;color:#CBD5E1;}
   .hero .lead strong{color:#fff;font-weight:700;}
-  .hero-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     padding:13px 20px;border-radius:11px;font-size:14px;font-weight:800;
@@ -430,7 +429,7 @@
   .btn-ghost:hover{background:rgba(255,255,255,.15);}
   .hero-stats{
     position:relative;display:grid;grid-template-columns:repeat(4,1fr);
-    border-top:1px solid rgba(255,255,255,.13);margin-top:clamp(18px,2.4vw,28px);
+    border-top:1px solid rgba(255,255,255,.13);margin-top:clamp(22px,2.8vw,34px);
   }
   .hero-stats .hs{padding:14px 12px 2px;border-left:1px solid rgba(255,255,255,.13);}
   .hero-stats .hs:first-child{border-left:0;padding-left:0;}
@@ -755,7 +754,6 @@
     .hero-stats{grid-template-columns:repeat(2,1fr);}
     .hero-stats .hs:nth-child(odd){border-left:0;padding-left:0;}
     .hero-stats .hs:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.13);}
-    .hero-btns .btn{flex:1 1 44%;padding:12px 10px;font-size:13px;}
     .hero-bg{background-position:center 55%;}
     .hero-bg::after{background:linear-gradient(178deg,rgba(9,14,26,.975) 0%,rgba(10,16,30,.95) 55%,rgba(10,16,30,.91) 100%);}
     details.faq summary{padding:14px 42px 14px 14px;font-size:14px;}
@@ -865,15 +863,6 @@
     .panel .btn-naver:hover, .panel .btn-kakao:hover, .panel .btn-insta:hover {
       background: #F8FAFC !important;
       border-color: #0F172A !important;
-    }
-    /* 상단 히어로(어두운 배경 사진) 버튼은 전화 버튼과 같이 흰 글자로 */
-    .panel .hero .btn-naver, .panel .hero .btn-kakao, .panel .hero .btn-insta {
-      color: #FFFFFF !important;
-      border-color: rgba(255,255,255,0.35) !important;
-    }
-    .panel .hero .btn-naver:hover, .panel .hero .btn-kakao:hover, .panel .hero .btn-insta:hover {
-      background: rgba(255,255,255,0.10) !important;
-      border-color: rgba(255,255,255,0.70) !important;
     }
     /* 방문 상담 카드(어두운 배경) 버튼도 전화 버튼과 같이 흰 글자로 */
     .panel .cta-card .btn-naver, .panel .cta-card .btn-kakao, .panel .cta-card .btn-insta {
@@ -1091,12 +1080,6 @@
             지상 2층 약 300평 공간에 파워랙·스미스머신 포함 5대와 머신 라인, 러닝머신 유산소존, 스트레칭 공간이 나뉘어 있습니다.
             <strong>역에서 139m라 퇴근길에도 들르기 쉽고</strong>, 차로 와도 <strong>건물 지하주차 2시간이 무료</strong>입니다.
           </p>
-          <div class="hero-btns">
-            <a class="btn btn-naver" href="https://m.booking.naver.com/booking/13/bizes/572928?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 예약 · 상담</span></a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_NxhWRu" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.477 3 2 6.518 2 10.857c0 2.79 1.858 5.24 4.66 6.627-.154.557-.99 3.585-1.028 3.748 0 0-.02.172.091.238.112.067.243.015.243.015.32-.045 3.708-2.426 4.294-2.838.562.081 1.144.124 1.74.124 5.523 0 10-3.518 10-7.914C22 6.518 17.523 3 12 3z"/></svg><span>카카오톡 문의</span></a>
-            <a class="btn btn-insta" href="https://www.instagram.com/squaregym_jeungsan/" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg><span>인스타그램</span></a>
-            <a class="btn btn-ghost" href="tel:023020251"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.59a1 1 0 0 1-.25 1.01l-2.2 2.19z"/></svg><span>전화 02-302-0251</span></a>
-          </div>
           <div class="hero-stats">
             <div class="hs"><b>약 300<small>평</small></b><span>지상 2층 · 불광천 뷰</span></div>
             <div class="hs"><b>2<small>시간</small></b><span>유니온빌딩 지하주차 무료</span></div>
