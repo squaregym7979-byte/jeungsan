@@ -661,21 +661,21 @@
   .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
   .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
   /* ── 트레이너 카드: 네이버 블로그 후기·리뷰 근거 (2026-12-15 복원) ── */
-  .tr-blog{margin:0 0 12px;padding:10px 11px 9px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;}
+  .tr-blog{margin:0 0 12px;padding:10px 11px 9px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0;}
   .tr-blog-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;}
-  .tr-blog-h span{font-size:11px;font-weight:800;color:#92400E;letter-spacing:-.01em;}
-  .tr-blog-h a{font-size:10.5px;font-weight:700;color:#57534E;text-decoration:none;white-space:nowrap;}
-  .tr-blog-h a:hover{color:#B45309;text-decoration:underline;}
+  .tr-blog-h span{font-size:11px;font-weight:800;color:#166534;letter-spacing:-.01em;}
+  .tr-blog-h a{font-size:10.5px;font-weight:700;color:#15803D;text-decoration:none;white-space:nowrap;}
+  .tr-blog-h a:hover{color:#166534;text-decoration:underline;}
   .tr-blog-list{margin:0;padding:0;list-style:none;}
-  .tr-blog-list li{padding:7px 0 0;margin:7px 0 0;border-top:1px dashed #FCD34D;}
+  .tr-blog-list li{padding:7px 0 0;margin:7px 0 0;border-top:1px dashed #BBF7D0;}
   .tr-blog-list li:first-child{padding-top:0;margin-top:0;border-top:0;}
   .tr-blog-list a{display:block;font-size:12px;font-weight:800;color:#0F172A;line-height:1.42;text-decoration:none;}
-  .tr-blog-list a:hover{color:#B45309;text-decoration:underline;}
+  .tr-blog-list a:hover{color:#15803D;text-decoration:underline;}
   .tr-blog-list p{margin:3px 0 0;font-size:11.5px;color:#475569;line-height:1.52;}
   .tr-blog-list em{display:block;margin-top:3px;font-size:10px;font-style:normal;color:#78716C;font-weight:700;letter-spacing:.01em;}
   .tr-blog-note{margin:0 0 8px;font-size:11.5px;color:#475569;line-height:1.55;}
   .tr-blog-foot{margin:14px 0 0;font-size:11px;color:#94A3B8;line-height:1.6;}
-  .tr-blog-foot a{color:#B45309;font-weight:700;text-decoration:none;}
+  .tr-blog-foot a{color:#15803D;font-weight:700;text-decoration:none;}
   .tr-blog-foot a:hover{text-decoration:underline;}
 
   .poster-modal{
@@ -775,6 +775,8 @@
     .main{margin-left:0;}
     .panel{display:block !important;}
   }
+  .tr-blog-all{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;color:#15803D;text-decoration:none;letter-spacing:-.01em;}
+  .tr-blog-all:hover,.tr-blog-all:focus-visible{text-decoration:underline;}
 </style>
 <style>
   .tr-card[id]{scroll-margin-top:130px;}
@@ -916,19 +918,6 @@
     .sg-sel{padding:6px 15px 6px 6px;font-size:10px;background-position:right 4px center;}
   }
 
-  /* ③ 모바일 맨 위로(^) 플로팅 버튼 — 하단 고정바 위 */
-  .sg-top{display:none;}
-  @media (max-width:1024px){
-    .sg-top{display:flex;position:fixed;right:14px;bottom:78px;z-index:998;width:42px;height:42px;
-      align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
-      border:1px solid rgba(255,255,255,.24);background:rgba(15,23,42,.88);color:#fff;
-      box-shadow:0 10px 24px -14px rgba(2,6,23,.9);
-      opacity:0;visibility:hidden;transform:translateY(6px);
-      transition:opacity .18s ease,transform .18s ease,visibility .18s ease;}
-    .sg-top.is-on{opacity:1;visibility:visible;transform:none;}
-    .sg-top:active{transform:translateY(1px);}
-  }
-
   /* ⑥ 후기 아카이브: 요약·사진·토글·더보기 */
   .sg-rcard-sum{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;margin-bottom:10px;list-style:none;}
   .sg-rcard-sum li{display:flex;gap:6px;font-size:12.5px;color:#334155;line-height:1.62;}
@@ -988,39 +977,42 @@
     .sg-dd-menu .sg-dd-opt{font-size:10.5px;}
   }
 
-  /* ② GX 외 모든 표 — 모바일 폭 맞춤(칸 비율 + 줄바꿈) */
+  /* ② 일반 표: 1열(구분) 폭을 좁혀 두 줄로 — 가운데 설명·오른쪽 가격 칸 여유 확보, 둥근 외곽선 1줄 마감 */
+  .table-wrap{overflow:hidden;border-radius:12px;background:#FFFFFF;}
+  .table-wrap>table{border-radius:inherit;}
+  .price-table th:first-child{width:15%;}
+  .price-table th:last-child{width:22%;}
+  .price-table th:first-child,.price-table th:last-child{white-space:normal;}
+  .price-table td.item{white-space:normal;word-break:keep-all;line-height:1.42;}
+  .price-table td.cost{line-height:1.42;}
+  .price-table th:first-child,.price-table td.item{padding-left:10px !important;padding-right:6px !important;}
   @media (max-width:640px){
-    .table-wrap{overflow-x:visible;}
     table{min-width:0;width:100%;table-layout:fixed;font-size:12px;}
     table caption{font-size:11px;}
     table th,table td{white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
     thead th{padding:8px 4px;font-size:11px;line-height:1.35;}
     tbody td{padding:8px 4px;line-height:1.5;}
     td.time{white-space:normal;}
-    .price-table th:first-child{width:30%;}
-    .price-table th:last-child{width:25%;}
-    .price-table td.item,.price-table td.detail,.price-table td.cost{padding-left:6px;padding-right:6px;}
-    .price-table td.item{white-space:normal;}
-    .price-table td.cost{white-space:normal;}
+    .price-table th:first-child{width:24%;}
+    .price-table th:last-child{width:27%;}
+    .price-table td.item,.price-table td.detail,.price-table td.cost{white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
+    .price-table th:first-child,.price-table td.item{padding-left:5px !important;padding-right:3px !important;font-size:11px;line-height:1.4;}
+    .price-table td.detail{padding-left:5px;padding-right:5px;font-size:11.5px;}
+    .price-table td.cost{padding-left:3px;padding-right:5px;font-size:11.5px;}
     .table-note{font-size:11px;}
   }
 
-  /* ③ GX 시간표 — 모바일 요일별 세로 목록 */
-  .gx-mobile{display:none;}
+  /* ③ GX 시간표: PC·모바일 같은 표 하나(가로 스크롤 없음) — 모바일은 시작 시간·짧은 이름으로 압축 */
+  .gx-table .gt-full{display:inline;}
+  .gx-table .gt-short{display:none;}
   @media (max-width:640px){
-    .gx-wrap{display:none;}
-    .gx-mobile{display:grid;gap:10px;margin:2px 0 12px;}
-    .gx-day{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
-    .gx-day-h{display:flex;align-items:center;gap:7px;margin:0;padding:9px 12px;background:var(--line-soft);
-      font-size:12.5px;font-weight:800;color:#0F172A;letter-spacing:-.01em;line-height:1.35;}
-    .gx-day-list{list-style:none;margin:0;padding:6px 12px 10px;}
-    .gx-slot{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line-soft);
-      font-size:12.5px;line-height:1.45;}
-    .gx-slot:last-child{border-bottom:0;}
-    .gx-t{flex:0 0 94px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;}
-    .gx-cls{flex:1 1 auto;min-width:0;color:#334155;}
-    .gx-cls .yo{color:#B45309;font-weight:800;}
-    .gx-empty{padding:8px 0 2px;font-size:12px;color:#94A3B8;}
+    .gx-table{table-layout:fixed;}
+    .gx-table th:first-child,.gx-table td:first-child{position:static;box-shadow:none;}
+    .gx-table thead th{padding:7px 1px;font-size:10.5px;}
+    .gx-table tbody td{padding:8px 1px;font-size:10.5px;line-height:1.3;}
+    .gx-table th:first-child,.gx-table td.time{width:20%;}
+    .gx-table .gt-full{display:none;}
+    .gx-table .gt-short{display:inline;}
   }
 </style>
 </head>
@@ -1256,6 +1248,7 @@
                   <em>2026.08.24</em>
                 </li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym_j" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1278,6 +1271,7 @@
                   <em>blog.naver.com/squaregym_j</em>
                 </li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym_j" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1300,6 +1294,7 @@
                   <em>blog.naver.com/squaregym_j</em>
                 </li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym_j" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1328,6 +1323,7 @@
                   <em>2026.05.11</em>
                 </li>
               </ul>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym_j" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1344,7 +1340,7 @@
       <div class="phead sg-rev-head">
         <span class="eyebrow">Verified Member Reviews</span>
         <h2 class="sec" id="reviews-title">자체 회원 후기 아카이브</h2>
-        <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 증산점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
+        <p class="sec-sub">회원의 별도 서면 동의를 받아 실명·연락처 없이 비식별 처리한 스퀘어짐 증산점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
       </div>
       <div class="sg-rev-filters">
         <div class="sg-fgrp">
@@ -1474,42 +1470,42 @@
             </thead>
             <tbody>
               <tr>
-                <td class="item">스타터 패키지</td>
+                <td class="item">스타터<br />패키지</td>
                 <td class="detail">1:1 정규 50분 PT 10회 + 헬스 회원권 3개월 (12월 한정 이벤트가)</td>
                 <td class="cost">320,000원</td>
               </tr>
               <tr>
-                <td class="item">일일입장권</td>
+                <td class="item">일일<br />입장권</td>
                 <td class="detail">일반 이용</td>
                 <td class="cost">15,000원</td>
               </tr>
               <tr>
-                <td class="item">일일입장권 (리뷰 작성 시)</td>
+                <td class="item">일일입장권<br />(리뷰 작성 시)</td>
                 <td class="detail">방문 후 네이버 리뷰 작성 고객</td>
                 <td class="cost">9,900원</td>
               </tr>
               <tr>
-                <td class="item">PT 1회 무료 체험</td>
+                <td class="item">PT 1회<br />무료 체험</td>
                 <td class="detail">1:1 맞춤 체형 분석 포함 · 등록 시 본 수업에서 체험 1회분 차감</td>
                 <td class="cost">무료</td>
               </tr>
               <tr>
-                <td class="item">헬스 6개월 (연말 보상)</td>
+                <td class="item">헬스 6개월<br />(연말 보상)</td>
                 <td class="detail">2026.12.03~12.31 등록 시 12월 한 달 무료</td>
                 <td class="cost">상담 안내</td>
               </tr>
               <tr>
-                <td class="item">헬스 12개월 (연말 보상)</td>
+                <td class="item">헬스 12개월<br />(연말 보상)</td>
                 <td class="detail">2026.12.03~12.31 등록 시 12월 무료 + 추가 1개월 증정</td>
                 <td class="cost">상담 안내</td>
               </tr>
               <tr>
-                <td class="item">GX 이용권</td>
+                <td class="item">GX<br />이용권</td>
                 <td class="detail">요가 · 필라테스 · 에어로빅 · 태보 · 방송댄스 (예약 안내 기준 횟수 제한 없음, 체험수업 가능)</td>
                 <td class="cost">상담 안내</td>
               </tr>
               <tr>
-                <td class="item">운동복 · 락커 옵션</td>
+                <td class="item">운동복 · 락커<br />옵션</td>
                 <td class="detail">월 단위 옵션으로 운영</td>
                 <td class="cost">상담 안내</td>
               </tr>
@@ -1882,28 +1878,6 @@
     </div>
   </div>
 
-
-  <button type="button" class="sg-top" id="sgTop" aria-label="맨 위로 이동">
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5l7 7-1.6 1.6L13 9.2V19h-2V9.2L6.6 13.6 5 12z"/></svg>
-  </button>
-
-  <script>
-    (function () {
-      var btn = document.getElementById("sgTop");
-      if (!btn) return;
-      var mq = window.matchMedia("(max-width:1024px)");
-      function update() {
-        if (mq.matches && window.scrollY > 320) { btn.classList.add("is-on"); }
-        else { btn.classList.remove("is-on"); }
-      }
-      btn.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      update();
-    })();
-  </script>
 
   <div class="sg-mobile-bar" aria-label="모바일 빠른 메뉴">
     <a href="https://m.booking.naver.com/booking/13/bizes/572928/items/6501273?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer" onclick="window.sgTrack && window.sgTrack('click_naver_booking',{branch_code:'jeungsan',source:'mobile_bar'})" style="background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M13.8 12.6L10.0 7H7v10h3.2v-5.6L14.0 17H17V7h-3.2v5.6z" fill="#fff"/></svg><span>네이버 예약</span></a>
