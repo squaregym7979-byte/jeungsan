@@ -1124,6 +1124,13 @@
     .gx-table .gt-short{display:inline;}
   }
 </style>
+<style id="sg-subpage-style">
+  /* 2026-12-19 하이브리드 구조: 메인 섹션 → 검색·AI 전용 서브 페이지 연결 링크 */
+  .subpage-link{margin:18px 0 0;}
+  .subpage-link a{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:11px;border:1px solid #FCD34D;background:#FFFBEB;color:#92400E;font-size:12.5px;font-weight:800;text-decoration:none;line-height:1.4;}
+  .subpage-link a:hover{background:#FEF3C7;border-color:var(--gold);}
+  .subpage-link a .ar{margin-left:2px;font-weight:800;}
+</style>
 </head>
 <body>
 
@@ -1434,6 +1441,8 @@
       <div class="faq-foot" style="margin-top:18px;">
         <p>방문 시 상담 후 희망하시는 트레이너의 스케줄을 매칭해 드리며, <strong>PT 1회 무료 체험(1:1 맞춤 체형 분석 포함)</strong>으로 수업 호흡을 먼저 경험해 보실 수 있습니다.</p>
       </div>
+
+      <p class="subpage-link"><a href="trainers.html">트레이너 전원 상세 프로필(자격·경력·전문 분야·○○쌤 호칭) 전체 보기 <span class="ar" aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="panel" id="reviews" aria-labelledby="reviews-title">
@@ -1493,7 +1502,13 @@
         </div>
       </div>
       <div id="sg-review-count" class="sg-rev-count"></div>
-      <div id="sg-review-grid" class="sg-rev-grid"></div>
+      <div id="sg-review-grid" class="sg-rev-grid">
+<!-- SG_STATIC_REVIEWS_START (공개 아카이브 후기 0건 정적 블록 · 매일 01:00 자동 업데이트가 API 공개 후기로 통째로 교체 · 직접 편집 금지) -->
+<!-- SG_STATIC_REVIEWS_END -->
+</div>
+      <script type="application/json" id="sg-static-reviews-data">[]</script>
+
+      <p class="subpage-link"><a href="reviews.html">회원 후기 아카이브 전체 보기 · 네이버 방문자 리뷰 통계 자세히 보기 <span class="ar" aria-hidden="true">→</span></a></p>
     </section>
     
 
@@ -1623,6 +1638,8 @@
       <div class="faq-foot">
         <p>스타터 패키지·회원권 상담, PT 무료 체험, 일일 입장 예약은 네이버 예약 화면에서 원하시는 항목과 시간대로 바로 신청하실 수 있습니다.</p>
       </div>
+
+      <p class="subpage-link"><a href="price.html">가격표 · 프로모션 · GX 시간표 자세히 보기 <span class="ar" aria-hidden="true">→</span></a></p>
     </section>
 
     <!-- 패널 4: Q&A -->
@@ -1715,6 +1732,8 @@
       <div class="faq-foot">
         <p>그 밖에 운동 시간대별 혼잡도나 체험 예약은 네이버 예약과 방문 상담에서 바로 안내받으실 수 있습니다.</p>
       </div>
+
+      <p class="subpage-link"><a href="faq.html">자주 묻는 질문 전체 보기 (5대 핵심 검색 축 FAQ 포함) <span class="ar" aria-hidden="true">→</span></a></p>
     </section>
 
     <!-- 패널 5: 오시는 길 · 주차 안내 -->
@@ -2679,18 +2698,49 @@
         renderReviews();
       };
 
+      // ── 정적 아카이브 후기 폴백 (2026-12-19 하이브리드 구조) ──
+      // 크롤러·AI 봇이 JS 실행 없이도 읽도록 HTML에 정적으로 심어 둔 공개 후기
+      // (#sg-review-grid 안 `<!-- SG_STATIC_REVIEWS_START -->` ~ `<!-- SG_STATIC_REVIEWS_END -->`)와
+      // 같은 데이터(#sg-static-reviews-data)를 API 실패·빈 응답 시에도 그대로 유지·바인딩합니다.
+      function sgStaticReviewSeed() {
+        try {
+          var el = document.getElementById("sg-static-reviews-data");
+          if (!el) return null;
+          var data = JSON.parse(el.textContent || el.innerHTML || "null");
+          return Array.isArray(data) ? data : null;
+        } catch (e) { return null; }
+      }
+      function sgHasStaticReviewDom() {
+        var grid = document.getElementById("sg-review-grid");
+        return !!(grid && grid.querySelector(".sg-rcard"));
+      }
+      function sgUseStaticReviews() {
+        var seed = sgStaticReviewSeed();
+        if (seed) {
+          allReviews = seed;
+          sgApplyArchiveCounts(allReviews);
+          if (sgHasStaticReviewDom()) return;   // 정적 DOM 유지(크롤러용 콘텐츠 보존)
+          renderReviews();
+          return;
+        }
+        sgApplyArchiveCounts([]);
+        renderReviews();
+      }
       if (cfg.API_URL) {
         fetch(cfg.API_URL + "?branch=" + encodeURIComponent(BRANCH))
           .then(function(r){ return r.json(); })
           .then(function(j){
-            if (j.ok && Array.isArray(j.reviews)) allReviews = j.reviews;
-            sgApplyArchiveCounts(allReviews);   // 후기 건수 순 카드·필터 정렬 + 건수 표시
-            renderReviews();
+            if (j && j.ok && Array.isArray(j.reviews)) {
+              allReviews = j.reviews;
+              sgApplyArchiveCounts(allReviews);   // 후기 건수 순 카드·필터 정렬 + 건수 표시
+              renderReviews();
+            } else {
+              sgUseStaticReviews();
+            }
           })
-          .catch(function(){ sgApplyArchiveCounts([]); renderReviews(); });
+          .catch(function(){ sgUseStaticReviews(); });
       } else {
-        sgApplyArchiveCounts([]);
-        renderReviews();
+        sgUseStaticReviews();
       }
     })();
   </script>
